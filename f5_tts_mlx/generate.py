@@ -125,10 +125,11 @@ def generate(
     seed: Optional[int] = None,
     quantization_bits: Optional[int] = None,
     output_path: Optional[str] = None,
+    proxy: Optional[str] = None,
 ):
     player = AudioPlayer(sample_rate=SAMPLE_RATE) if output_path is None else None
 
-    f5tts = F5TTS.from_pretrained(model_name, quantization_bits=quantization_bits)
+    f5tts = F5TTS.from_pretrained(model_name, quantization_bits=quantization_bits, proxy=proxy)
 
     if ref_audio_path is None:
         data = pkgutil.get_data("f5_tts_mlx", "tests/test_en_1_ref_short.wav")
@@ -334,6 +335,12 @@ if __name__ == "__main__":
         default=None,
         help="Number of bits to use for quantization. 4 and 8 are supported.",
     )
+    parser.add_argument(
+        "--proxy",
+        type=str,
+        default=None,
+        help="Proxy URL to use for downloading models from Hugging Face",
+    )
 
     args = parser.parse_args()
 
@@ -359,4 +366,5 @@ if __name__ == "__main__":
         seed=args.seed,
         quantization_bits=args.q,
         output_path=args.output,
+        proxy=args.proxy,
     )
