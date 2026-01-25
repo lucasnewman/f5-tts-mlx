@@ -244,8 +244,7 @@ def generate(
         if player is not None:
             player.stop()
 
-
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(
         description="Generate audio from text using f5-tts-mlx"
     )
@@ -368,3 +367,6 @@ if __name__ == "__main__":
         output_path=args.output,
         proxy=args.proxy,
     )
+
+if __name__ == "__main__":
+    main()
