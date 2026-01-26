@@ -407,8 +407,9 @@ class F5TTS(nn.Module):
         hf_model_name_or_path: str,
         convert_weights=None,
         quantization_bits: int | None = None,
+        proxy: str | None = None,
     ) -> F5TTS:
-        path = fetch_from_hub(hf_model_name_or_path, quantization_bits=quantization_bits)
+        path = fetch_from_hub(hf_model_name_or_path, quantization_bits=quantization_bits, proxy=proxy)
 
         if path is None:
             raise ValueError(f"Could not find model {hf_model_name_or_path}")

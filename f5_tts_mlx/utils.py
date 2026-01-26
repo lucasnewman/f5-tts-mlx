@@ -10,6 +10,7 @@ d - dimension
 from __future__ import annotations
 from pathlib import Path
 from typing import Optional
+import os
 
 import mlx.core as mx
 
@@ -176,17 +177,35 @@ def convert_char_to_pinyin(text_list, polyphone=True):
 # fetch model from hub
 
 
-def fetch_from_hub(hf_repo: str, quantization_bits: Optional[int] = None) -> Path:
+def fetch_from_hub(hf_repo: str, quantization_bits: Optional[int] = None, proxy: Optional[str] = None) -> Path:
     model_filename = "model_v1.safetensors"
     if exists(quantization_bits):
         model_filename = f"model_v1_{quantization_bits}b.safetensors"
 
     duration_predictor_path = "duration_v2.safetensors"
 
-    model_path = Path(
-        snapshot_download(
-            repo_id=hf_repo,
-            allow_patterns=[model_filename, duration_predictor_path, "*.txt"],
+    # Set proxy via environment variables
+    old_http_proxy = os.environ.get("HTTP_PROXY")
+    old_https_proxy = os.environ.get("HTTPS_PROXY")
+    try:
+        if proxy:
+            os.environ["HTTP_PROXY"] = proxy
+            os.environ["HTTPS_PROXY"] = proxy
+        model_path = Path(
+            snapshot_download(
+                repo_id=hf_repo,
+                allow_patterns=[model_filename, duration_predictor_path, "*.txt"],
+            )
         )
-    )
+    finally:
+        # Restore original environment variables
+        if old_http_proxy is not None:
+            os.environ["HTTP_PROXY"] = old_http_proxy
+        else:
+            os.environ.pop("HTTP_PROXY", None)
+        if old_https_proxy is not None:
+            os.environ["HTTPS_PROXY"] = old_https_proxy
+        else:
+            os.environ.pop("HTTPS_PROXY", None)
+
     return model_path

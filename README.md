@@ -57,6 +57,14 @@ If you're in a bandwidth or memory-limited environment, you can use the `--q` op
 python -m f5_tts_mlx.generate --text "The quick brown fox jumped over the lazy dog." --q 4
 ```
 
+## Proxy Support
+
+If you need to use a proxy to download models from Hugging Face (e.g., in regions with restricted access), you can specify the proxy URL:
+
+```bash
+python -m f5_tts_mlx.generate --text "The quick brown fox jumped over the lazy dog." --proxy "http://127.0.0.1:7890"
+```
+
 ## From Python
 
 You can load a pretrained model from Python:
