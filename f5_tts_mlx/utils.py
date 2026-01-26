@@ -10,6 +10,7 @@ d - dimension
 from __future__ import annotations
 from pathlib import Path
 from typing import Optional
+import os
 
 import mlx.core as mx
 
@@ -177,8 +178,6 @@ def convert_char_to_pinyin(text_list, polyphone=True):
 
 
 def fetch_from_hub(hf_repo: str, quantization_bits: Optional[int] = None, proxy: Optional[str] = None) -> Path:
-    import os
-
     model_filename = "model_v1.safetensors"
     if exists(quantization_bits):
         model_filename = f"model_v1_{quantization_bits}b.safetensors"
