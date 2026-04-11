@@ -142,6 +142,9 @@ def generate(
             audio, sr = sf.read(tmp_ref_audio_file)
             ref_audio_text = "Some call me nature, others call me mother nature."
     else:
+        if ref_audio_text is None:
+            raise ValueError("ref_audio_text must be provided when using a custom ref_audio_path")
+
         # load reference audio
         audio, sr = sf.read(ref_audio_path)
         if sr != SAMPLE_RATE:
