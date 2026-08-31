@@ -370,7 +370,7 @@ class F5TTS(nn.Module):
         for dur in duration:
             if exists(seed):
                 mx.random.seed(seed)
-            y0.append(mx.random.normal((self.num_channels, dur)))
+            y0.append(mx.random.normal((self.num_channels, int(dur))))
         y0 = pad_sequence(y0, padding_value=0)
         y0 = rearrange(y0, "b d n -> b n d")
 
